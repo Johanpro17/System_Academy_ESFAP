@@ -1,0 +1,136 @@
+/* Ajustes pensados solo para pantallas móviles; no altera vistas de laptop. */
+.profile-cards-mobile-track { display: contents; }
+.mobile-menu-shortcuts { display: none; }
+
+@media (max-width: 767px) {
+  .mobile-menu-shortcuts {
+    display: block;
+    margin: 0;
+  }
+
+  /* Los 13 perfiles de portada forman una fila desplazable con el dedo. */
+  body.path-frontpage .profile-cards-mobile-track {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch;
+    gap: 14px;
+    width: 100%;
+    margin: 0 !important;
+    padding: 0 1.25rem 1rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  body.path-frontpage .profile-cards-mobile-track.is-dragging { cursor: grabbing; }
+
+  body.path-frontpage .profile-cards-mobile-track img { -webkit-user-drag: none; }
+
+  body.path-frontpage .profile-cards-swipe-hint {
+    display: block;
+    margin: 0 1.25rem 10px;
+    font-size: .95rem;
+    font-weight: 700;
+  }
+
+  body.path-frontpage .profile-cards-mobile-track > .c-profile-slider {
+    display: contents !important;
+  }
+
+  body.path-frontpage .profile-cards-mobile-track .c-profile-card {
+    flex: 0 0 min(78vw, 300px) !important;
+    width: min(78vw, 300px) !important;
+    max-width: min(78vw, 300px) !important;
+    margin: 0 !important;
+    scroll-snap-align: start;
+  }
+
+  /* Secciones con más de dos tarjetas se recorren hacia los lados. */
+  body .flex-grid--teasers:has(> .flex-grid__item:nth-child(3)),
+  body.path-frontpage .home-news-block .flex-grid--teasers:has(> .flex-grid__item:nth-child(3)),
+  body.path-frontpage .home-events-block .flex-grid--teasers:has(> .flex-grid__item:nth-child(3)),
+  body.path-alias-study section[aria-labelledby="slice-21045-title"] .flex-grid--teasers:has(> .flex-grid__item:nth-child(3)) {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    grid-template-columns: none !important;
+    gap: 14px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 1.25rem 1rem !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body.path-frontpage .home-news-block .flex-grid--teasers,
+  body.path-frontpage .home-events-block .flex-grid--teasers,
+  body.path-frontpage section[aria-labelledby="slice-27-title"] .flex-grid--teasers,
+  body.path-alias-study section[aria-labelledby="slice-21045-title"] .flex-grid--teasers {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    grid-template-columns: none !important;
+    gap: 14px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 1.25rem 1rem !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body .flex-grid--teasers:has(> .flex-grid__item:nth-child(3)) > .flex-grid__item,
+  body.path-frontpage .home-news-block .flex-grid--teasers > .flex-grid__item,
+  body.path-frontpage .home-events-block .flex-grid--teasers > .flex-grid__item,
+  body.path-frontpage section[aria-labelledby="slice-27-title"] .flex-grid--teasers > .flex-grid__item,
+  body.path-alias-study section[aria-labelledby="slice-21045-title"] .flex-grid--teasers:has(> .flex-grid__item:nth-child(3)) > .flex-grid__item {
+    flex: 0 0 min(78vw, 300px) !important;
+    width: min(78vw, 300px) !important;
+    max-width: min(78vw, 300px) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    scroll-snap-align: start;
+  }
+
+  /* Títulos grandes se reducen para caber mejor en la pantalla del teléfono. */
+  body.path-frontpage [data-js-hook="home-hero-title"] {
+    font-size: clamp(2.35rem, 8.5vw, 3.25rem) !important;
+    line-height: 1.02 !important;
+  }
+
+  body.path-alias-study h1[data-js-hook="hero-title"],
+  body.page-open-days h1[data-js-hook="hero-title"] {
+    font-size: clamp(2.15rem, 7.5vw, 2.8rem) !important;
+    line-height: 1.05 !important;
+  }
+
+  body.path-frontpage h2#slice-17443-title,
+  body .slice-title,
+  body.path-frontpage .home-news-block .slice-title,
+  body.path-frontpage .home-events-block .slice-title,
+  body.path-frontpage #slice-64-title,
+  body.path-frontpage #slice-27-title,
+  body.path-alias-study #slice-2120-title,
+  body.page-open-days #slice-3322-title,
+  body.page-open-days #open-days-testimonials-title {
+    font-size: clamp(1.85rem, 6.8vw, 2.4rem) !important;
+    line-height: 1.08 !important;
+  }
+}
+
+.profile-cards-swipe-hint { display: none; }
